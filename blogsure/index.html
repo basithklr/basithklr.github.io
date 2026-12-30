@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlogSure, a project by Abdul Basith</title>
+<meta name="description" content="How I built an AI blog tool with a fact check, tested it blind, and cut it from twelve steps to four.">
+<link rel="canonical" href="https://basithklr.github.io/blogsure/">
+<meta property="og:title" content="BlogSure: how I cut an AI tool from twelve steps to four">
+<meta property="og:description" content="One AI writes, an AI from a different company checks the facts. The story, the test and the decisions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://basithklr.github.io/blogsure/">
+<meta property="og:image" content="https://basithklr.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082f3a">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="dark">
+  <nav class="nav" aria-label="Main">
+    <a class="me" href="../"><img src="../img/icon.svg" alt="" width="34" height="34">Abdul Basith</a>
+    <ul>
+      <li><a href="../#work">Work</a></li>
+      <li><a href="../#contact">Contact</a></li>
+      <li><a href="https://github.com/basithklr/blogsure">GitHub</a></li>
+    </ul>
+  </nav>
+  <div class="top">
+    <h1>BlogSure</h1>
+    <p class="lead">An open-source tool that writes blog posts and checks the facts before they go out. I built it, tested it blind, and cut it from twelve steps to four.</p>
+    <div class="row"><a class="button" href="https://github.com/basithklr/blogsure">See the code</a><a class="button line" href="https://github.com/basithklr/blogsure/blob/main/examples/why-coding-communities-ban-ai/article.md">Read a post it wrote</a></div>
+    <img class="shot" src="../img/blogsure-screenshot.webp" alt="The BlogSure overview page, with facts confirmed, posts ready to publish and a post held for review" width="1360" height="974">
+  </div>
+</header>
+
+<main id="main">
+  <section class="band light two">
+    <h2>AI writes well, even when it is wrong</h2>
+    <div>
+      <p class="lead">An AI can write a clean, confident post with a wrong number in it. If the same AI checks its own work, it can miss the same mistake twice.</p>
+      <p>I ran a blog with an automatic writer I built in March 2026. It could write and publish by itself, so a mistake could go straight online. I wanted a tool I could leave running and still trust.</p>
+    </div>
+  </section>
+
+  <section class="band mist light">
+    <h2>One AI writes. Another company’s AI checks.</h2>
+    <ol class="flow">
+      <li><h3>Find</h3><p>Looks at this week’s news and what people are asking, and picks a topic.</p><small>Tavily, Gemini 3.8 Flash</small></li>
+      <li><h3>Write</h3><p>Searches the web, then writes the whole post from one short prompt.</p><small>Claude Sonnet 5.6</small></li>
+      <li><h3>Check</h3><p>Looks for proof of each important claim. Failed sentences are fixed and checked again.</p><small>Gemini 3.8 Flash, Tavily</small></li>
+      <li><h3>Publish</h3><p>Adds a cover, tags and links. Then it waits for you, or goes to WordPress.</p><small>Only if every checked claim passed</small></li>
+    </ol>
+    <div class="fix">
+      <h3>A mistake it catches in the free demo</h3>
+      <blockquote>The accessibility rule asks for buttons of at least <del>44 by 44</del> <ins>24 by 24</ins> pixels.</blockquote>
+      <p>I planted this mistake on purpose. The check finds it, and only that sentence changes.</p>
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="two">
+      <h2>Fewer steps wrote better posts</h2>
+      <div>
+        <p class="lead">My first version had nine steps, with separate agents for research, outline, draft and style. It grew to twelve as I tried to make the writing better.</p>
+        <p>AI models kept improving, so I tested whether the steps still helped. I gave the same model one simple prompt and web access, and read the posts without knowing which was which. I chose the simple prompt on all three topics.</p>
+        <p>It was a small test with one reader: me. But the answer was clear enough to act on. I removed the outline, the notes, the style rules and my own quality score, and put the work into checking.</p>
+      </div>
+    </div>
+    <ul class="bars" aria-label="Number of steps">
+      <li><span>First version</span><i style="--n:9">9 steps</i></li>
+      <li><span>At its biggest</span><i style="--n:12">12 steps</i></li>
+      <li><span>Now</span><i style="--n:4">4 steps</i></li>
+    </ul>
+  </section>
+
+  <section class="band mist light">
+    <h2>Four decisions I would defend</h2>
+    <ul class="choices">
+      <li><h3>The AI gives an opinion. Code decides.</h3><p>The checker judges one claim at a time. Plain code counts the results and says if the post is ready.</p></li>
+      <li><h3>“Not checked” is never a pass</h3><p>If a search fails or an answer cannot be read, the post is held. It does not slip through.</p></li>
+      <li><h3>A source must be real</h3><p>If the checker names a page it was not given, its answer does not count. One small unknown website is not enough proof either.</p></li>
+      <li><h3>Only the wrong sentence changes</h3><p>A fix cannot rewrite the rest of the post, so a sentence that passed stays as it was.</p></li>
+    </ul>
+  </section>
+
+  <section class="band light two">
+    <h2>What it cannot do</h2>
+    <div>
+      <p class="lead">It checks the most important claims, not every sentence. Sources can be wrong, and an AI decides which ones to trust.</p>
+      <p>It cannot tell you if a post is interesting, and it does not know what is trending in search. You should still read a post before you publish it, above all about news, health, money or law.</p>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="two">
+      <h2>What I did, and what AI did</h2>
+      <div>
+        <p class="lead">AI coding agents wrote the code. I set the goals, tested the results blind, found what was not good enough, and decided what to keep and what to remove.</p>
+        <p>It has 259 automated tests, and a free demo that needs no keys.</p>
+        <div class="row"><a class="button" href="https://github.com/basithklr/blogsure">Try it from GitHub</a><a class="button line" href="../#contact">Talk to me about it</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Abdul Basith. Built with AI coding agents, and checked before it went live.</footer>
+</body>
+</html>
